@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% load static %}
+{% load bootstrap4 %}
+{% bootstrap_css %}
+{% bootstrap_javascript jquery='full' %}
+<style>
+    #accordionEx2{
+        display: none;
+    }
+
+    #veroitnost{
+        display: none;
+    }
+
+
+</style>
+<nav class="navbar navbar-expand-lg " style="color: black; background:  #C5DDE8">
+  <a class="navbar-brand" style="color: #444444" href="/">Главная</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav">
+      <a class="nav-item nav-link active"  style="color: #444444; padding-left: 80px; font-size: 16px" href="admin/">Админ паннель</a>
+        <a class="nav-item nav-link active"  style="color: #444444; padding-left: 80px; font-size: 16px" href="Configuration">Конфигурация</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid">
+ <form action="" id="friend-form" method="post">
+                            {% csrf_token %}
+   <div class="row align-items-center h-100">
+      <div class="col-sm-6 align-self-center" style="background: linear-gradient(45deg, #EECFBA, #C5DDE8);
+      height: 1400px; overflow-y: scroll; box-shadow: inset -4px 0 0 rgba(46,46,46,0.84);">
+            <div class="text-center text-xs-center">
+{#                     <div style="padding: 140px 170px 10px 170px">#}
+{#                        <p style="border: rgba(0,0,0,0.44); font-size: 18px; border-style: solid; padding: 20px 20px 20px 20px">Тип модели нейросети</p>#}
+{#                        <div class="custom-file mb-3"  style="width: 90%" >#}
+{#                            <div class="error" style="padding-top: 50px">{{ neironForm.razpoz_img.errors }}</div>#}
+{#                          <select class="custom-select" id="neiron_file" name="neiron_file">#}
+{#                                  <option selected>Custom Select Menu</option>#}
+{#                                    <option value="volvo">Volvo</option>#}
+{#                                    <option value="fiat">Fiat</option>#}
+{#                                    <option value="audi">Audi</option>#}
+{#                          </select>#}
+{##}
+{#                        </div>#}
+{##}
+{#                     </div>#}
+
+                    <div style="padding: 80px 170px 0px 170px">
+                        <p  style="border: rgba(0,0,0,0.44);font-size: 18px;  border-style: solid; padding: 20px 20px 20px 20px" class="mx-auto">Выбор гиперпараметров</p>
+                    </div>
+
+
+                            <div class=" mb-3 row" style="width: 80%; margin-left: auto;
+    margin-right: auto;" >
+                                   <div class="error" style="padding-top: 50px">{{ imageForm.razpoz_img.errors }}</div>
+                                    <div style="
+                                           display: grid; !important;
+                                            width: 100%;
+                                            " class="wrapper">
+
+                                        <div style=" margin-top: 30px; padding-top:20px ; border-top: dashed #4c4c4c; border-bottom: solid #4c4c4c; border-radius: 10px" class="box box1">
+                                            <div class="form-row">
+                                            <div class="nested form-group col-md-6"><label style="font-size: 18px" for="id_layers">Кол-во слоёв</label>
+                                             <select  class="form-control" name="layers" id="id_layers" onload="runSelect()" onchange="runSelect()">
+
+                                              <option value="1" selected > 1  </option>
+                                              <option value="2"> 2 </option>
+                                              <option value="3"> 3 </option>
+                                              <option value="4"> 4 </option>
+                                              <option value="5"> 5 </option>
+                                             </select></br>
+                                            </div>
+                                            </div>
+
+{#                                        <input min=1 style="font-size: 18px;" max=5 type="number" class="vIntegerField" >#}
+
+                                        </div>
+{#                                        <div class="box box2">#}
+{#                                            <label style="font-size: 18px; display: block" for="id_neirons">Кол-во нейронов</label>#}
+{#                                        <input type="number" style="font-size: 18px;" min=400 max=2000 class="vIntegerField" id="id_neirons" name="neirons">#}
+{##}
+{#</div>#}
+
+                                        <div style="margin-top:30px; padding-top:20px; padding-bottom: 20px; border-bottom: solid #4c4c4c; border-radius: 10px"  class="box box2 form-row">
+                                            <div class="form-group col-md-6">
+                                              <label for="id_optimaizer">оптимизатор</label>
+                                               <select  class="form-control" name="optimazer" id="id_optimaizer">
+
+                                              <option value=SGD" selected > SGD  </option>
+                                              <option value="adagrad"> Adagrad </option>
+                                              <option value="adam"> Adam </option>
+                                             </select>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                              <label for="id_loss">цель</label>
+                                               <select ata-toggle="tooltip" data-placement="top" title="используется для расчета ошибки между  реальными и полученными ответами"  class="form-control" name="loss" id="id_loss">
+
+                                              <option value="categorical_crossentropy" selected > categorical_crossentropy  </option>
+                                              <option value="hinge"> hinge </option>
+                                              <option value="mean_absolute_error"> mean_absolute_error </option>
+                                              <option value="poisson"> poisson </option>
+                                             </select>
+                                            </div>
+                                          </div>
+
+
+
+
+                                        <div style="margin-top:30px; padding-top:20px; padding-bottom: 20px; border-bottom: dashed #4c4c4c; border-radius: 10px" class="box box2 form-row">
+                                            <div class="form-group col-md-4">
+                                              <label for="id_epochs">Кол-во эпох</label>
+                                                <input type="number" style="font-size: 18px;" min=1 max=1000 class="form-control vIntegerField" id="id_epochs" name="epochs">
+                                            </div>
+                                            <div class="form-group col-md-4">
+                                              <label for="id_mini_choise">Размер мини-выборки</label>
+                                              <input type="number" style="font-size: 18px;" min=1 max=1000 class="vIntegerField form-control" id="id_mini_choise" name="mini_choise">
+                                            </div>
+                                            <div class="form-group col-md-3">
+                                              <label for="id_validation">Срез выборки</label>
+                                              <input type="number" style="font-size: 18px;" min=0 max=1 class="vIntegerField form-control" id="id_validation" name="validation">
+                                            </div>
+                                            <div class="form-group col-md-1">
+                                             <div class="form-check">
+                                                <label class="form-check-label">
+                                                  <input class="form-check-input" name="shufle" type="checkbox">Перемешать
+                                                </label>
+                                              </div>
+                                            </div>
+                                          </div>
+
+                            </div>
+{#                                        <div class="box box2">#}
+{#                                              <label style="font-size: 18px; display: block" for="id_epochs">Кол-во эпох</label>#}
+{#                                        <input type="number" style="font-size: 18px;" min=1 max=1000 class="vIntegerField" id="id_epochs" name="epochs">#}
+{##}
+{#</div>#}
+{#                                        <div class="box box2">#}
+{#                                            <label style="font-size: 18px; display: block" for="id_mini_choise">Размер мини-выборки</label>#}
+{#                                        <input type="number" style="font-size: 18px;" min=1 max=1000 class="vIntegerField" id="id_mini_choise" name="mini_choise">#}
+{##}
+{#                            </div>#}
+                                    </div>
+
+
+
+
+
+                    <div style="padding: 70px 170px 10px 170px">
+                        <p style="border: rgba(0,0,0,0.44); font-size: 18px; border-style: solid; padding: 20px 20px 20px 20px">Загрузка данных</p>
+                        <div class=""  style="width: 90%" >
+                            <div class="error" style="padding-top: 50px">{{ neironForm.razpoz_img.errors }}</div>
+                            <label for="drive_hint">Google Drive (опционально)</label>
+                            <div class="form-inline">
+                                          <input style="width: 70%" type="text" class="form-control" id="drive_hint" placeholder="jpg/png из корня Drive" disabled>
+
+                                          <button id="filesdown" class="btn btn-primary ml-2" type="button">
+                                              <span class="spinner-grow spinner-grow-sm d-none" role="status" aria-hidden="true"></span>
+                                              Загрузить</button>
+                            </div>
+
+
+                        </div>
+                         <div class="form-group col-md-12">
+                             <div class="form-check">
+                                <label class=" mt-5 form-check-label">
+                                  <input class="form-check-input" name="fashion" checked disabled type="checkbox">Fashion-MNIST (автозагрузка при обучении)
+                                </label>
+                              </div>
+                            </div>
+                        </div>
+
+
+            </div>
+      </div>
+     <div class="col-sm-6 align-self-center" style="height: 1400px; overflow:scroll; background:linear-gradient( 135deg,  #C5DDE8, #EECFBA); box-shadow: inset 4px 0  rgba(46,46,46,0.84);">
+        <div class="text-center text-xs-center">
+
+        <!--Accordion wrapper-->
+<div class="accordion md-accordion accordion-4" id="accordionEx2" role="tablist" aria-multiselectable="true">
+
+  <!-- Accordion card -->
+  <div style="background: transparent" class="card">
+
+    <!-- Card header -->
+    <div style="background: transparent" class="card-header z-depth-1 teal lighten-4" role="tab" id="heading10">
+      <a data-toggle="collapse" data-parent="#accordionEx2" href="#collapse10" aria-expanded="true"
+        aria-controls="collapse10">
+        <h4 class="mb-0 black-text text-center font-weight-bold text-uppercase">
+          График аккуратности
+        </h4>
+      </a>
+    </div>
+
+    <!-- Card body -->
+    <div style="    background: linear-gradient(rgb(197, 221, 232), rgb(157, 229, 238));" id="collapse10" class="collapse show" role="tabpanel" aria-labelledby="heading10"
+      data-parent="#accordionEx2">
+      <div class="card-body rgba-teal-strong white-text">
+        <canvas id="myChart" style="display: block; height: 250px; width: 500px;"></canvas>
+      </div>
+    </div>
+  </div>
+  <!-- Accordion card -->
+
+  <!-- Accordion card -->
+  <div style="background: transparent" class="card">
+
+    <!-- Card header -->
+    <div style="background: transparent" class="card-header z-depth-1 teal lighten-3" role="tab" id="heading11">
+      <a class="collapsed" data-toggle="collapse" data-parent="#accordionEx2" href="#collapse11"
+        aria-expanded="false" aria-controls="collapse11">
+        <h4 class="mb-0 black-text text-center font-weight-bold text-uppercase">
+          График ошибок
+        </h4>
+      </a>
+    </div>
+
+    <!-- Card body -->
+    <div  style="    background: linear-gradient(rgb(197, 221, 232), rgb(157, 229, 238));" id="collapse11" class="collapse" role="tabpanel" aria-labelledby="heading11"
+      data-parent="#accordionEx2">
+      <div class="card-body rgba-teal-strong white-text">
+        <canvas id="myChart2" style="display: block; height: 250px; width: 500px;"></canvas>
+      </div>
+    </div>
+  </div>
+  <!-- Accordion card -->
+
+  <!-- Accordion card -->
+  <div style="background: transparent" class="card">
+
+    <!-- Card header -->
+    <div style="background: transparent" class="card-header z-depth-1 teal lighten-2" role="tab" id="heading12">
+      <a class="collapsed" data-toggle="collapse" data-parent="#accordionEx2" href="#collapse12"
+        aria-expanded="false" aria-controls="collapse12">
+        <h4 class="mb-0 black-text text-center font-weight-bold text-uppercase">
+          Модель сети
+        </h4>
+      </a>
+    </div>
+
+    <!-- Card body -->
+    <div  style="    background: linear-gradient(rgb(197, 221, 232), rgb(157, 229, 238));" id="collapse12" class="collapse" role="tabpanel" aria-labelledby="heading12"
+      data-parent="#accordionEx2">
+      <div class="card-body rgba-teal-strong white-text">
+
+          <img id="plot-model" src="">
+      </div>
+    </div>
+  </div>
+  <!-- Accordion card -->
+
+
+  <!-- Accordion card -->
+</div>
+<!--/.Accordion wrapper-->
+
+
+
+                  <div style="border-style: dashed; border-color: #405d95; padding: 100px 100px 100px 100px; margin: 30px 100px 20px 100px" id="veroitnost">
+                      <h4>Вероятность на тестовом наборе:</h4><p> <b><div align="center" id ="result1">  </div></b></p>
+                      <a style="margin-top: 10px" class="btn btn-outline-secondary" type="button" href="modeldown" >скачать модель</a></br>
+                      <input style="margin-top: 40px" class="btn btn-outline-primary" id="submit_all" type="submit" value="начать новое обучение">
+                  </div>
+                    <div id="spinner-load" class="alert alert-info d-none">
+                      <!-- Помещение спиннера справа от текста посредством flexbox классов -->
+                      <div class="d-flex align-items-center">
+                        <strong id="loading-text">Загрузка...</strong>
+                        <div class="spinner-border ml-auto" role="status" aria-hidden="true"></div>
+                      </div>
+                    </div>
+                    <div id="startbtn" style="border-style: dashed; border-color: #405d95; padding: 100px 100px 100px 100px; margin: 30px 100px 20px 100px">
+
+                             <input class="btn btn-outline-primary" id="submit_all" type="submit" value="начать обучение">
+
+                </div>
+
+
+
+
+
+        </div>
+      </div>
+   </div>
+  </form>
+</div>
+
+
+
+</body>
+</html>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $(document).ready(function(){
+     // CSRF code
+ function getCookie(name) {
+     var cookieValue = null;
+     var i = 0;
+     if (document.cookie && document.cookie !== '') {
+         var cookies = document.cookie.split(';');
+         for (i; i < cookies.length; i++) {
+            var cookie = jQuery.trim(cookies[i]);
+            // Does this cookie string begin with the name we want?
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+         }
+     }
+    return cookieValue;
+ }
+ var csrftoken = getCookie('csrftoken');function csrfSafeMethod(method) {
+ // these HTTP methods do not require CSRF protection
+     return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+     }
+          $.ajaxSetup({
+             crossDomain: false, // obviates need for sameOrigin test
+             beforeSend: function(xhr, settings) {
+             if (!csrfSafeMethod(settings.type)) {
+                xhr.setRequestHeader("X-CSRFToken", csrftoken);
+             }
+         }
+     });
+});
+
+
+this.dataSet2 = [];
+this.dataSet3 = [];
+var ctx = document.getElementById('myChart');
+var accordion = document.getElementById('accordionEx2');
+var veroitnost = document.getElementById('veroitnost');
+var myChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        {#labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],#}
+        datasets: [{
+            label: 'Аккуратность на обучающем наборе',
+            backgroundColor: "#c59ab5",
+            borderColor:  "#c59ab5",
+            data: [],
+            fill: false,
+        }, {
+            label: "Аккуратность на провеочном наборе",
+            fill: false,
+            backgroundColor:  "#3a45c5",
+            borderColor:  "#3a45c5",
+            data: [],
+        }]
+    },
+    options: {
+        responsive: true,
+        title: {
+            display: true,
+            text: "1"
+        },
+        scales: {
+            xAxes: [{
+                gridLines: {
+					display: true,
+					drawBorder: true,
+					drawOnChartArea: false,
+				},                ticks: {
+								min: 0,
+								max: 100,
+								stepSize: 1
+							}
+            }],
+            yAxes: [{
+                gridLines: {
+					display: true,
+					drawBorder: true,
+					drawOnChartArea: false,
+				},
+
+            }]
+        }
+    }    });
+
+
+var ctx2 = document.getElementById('myChart2');
+var plot_model = document.getElementById('plot-model');
+var startbtn = document.getElementById('startbtn');
+var myChart2 = new Chart(ctx2, {
+    type: 'line',
+    data: {
+        {#labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],#}
+        datasets: [{
+            label: 'Ошибка на обучающем наборе',
+             backgroundColor: "#c59ab5",
+            borderColor:  "#c59ab5",
+            data: [],
+            fill: false,
+        }, {
+            label: "Ошибка на провеочном наборе",
+            fill: false,
+             backgroundColor:  "#3a45c5",
+            borderColor:  "#3a45c5",
+            data: [],
+        }]
+    },
+    options: {
+        responsive: true,
+        title: {
+            display: true,
+            text: "1"
+        },
+        scales: {
+            xAxes: [{
+                gridLines: {
+					display: true,
+					drawBorder: true,
+					drawOnChartArea: false,
+				},                ticks: {
+								min: 0,
+								max: 100,
+								stepSize: 1
+							}
+            }],
+            yAxes: [{
+                gridLines: {
+					display: true,
+					drawBorder: true,
+					drawOnChartArea: false,
+				},
+
+            }]
+        }
+    }    });
+
+
+$("#filesdown").click(function () {
+    var _this = $(this);
+    $(this)
+                  .prop('disabled', true)
+                  .find('.spinner-grow').removeClass('d-none');
+    $.ajax({
+        method: 'POST',
+        url: '/DownloadFile',
+        dataType: "json",
+        cache: false,
+        contentType: false,
+        processData: false,
+
+        data:  $(this).serialize(),
+        success:
+        function(response) {
+                     console.log(response);
+                     if(response['s'] ) {
+                         console.log("ok")
+                          _this.find('.spinner-grow').addClass('d-none');
+                         _this.prop('disabled', false)
+
+
+                     }
+                     if(response['error'] ) {
+                         console.log("bad")
+                        _this.find('.spinner-grow').addClass('d-none');
+                          _this.prop('disabled', false)
+                     }
+
+
+                },
+
+        error :
+        function (request, status, error) {
+                     console.log(request.responseText);
+                }
+        })
+})
+
+$("#friend-form").submit(function (e) {
+    e.preventDefault();
+    $("#submit_all").prop('disabled', true)
+    $("#spinner-load").removeClass('d-none');
+    $.ajax({
+        method: 'POST',
+        url: '/Configuration',
+        dataType: "json",
+        cache: false,
+        data:  $(this).serialize(),
+        success:
+        function(response) {
+                     console.log(response);
+                     if(response['s'] ) {
+                         $("#submit_all").prop('disabled', false)
+                        $("#spinner-load").addClass('d-none');
+                         $("#result1").show();
+                         $("#result1").html(response['result'] + '%');
+                         $("#result").hide();
+
+                         myChart.data.datasets[0].data = JSON.parse(response['firstDataSet']);
+                         myChart.data.datasets[1].data = JSON.parse(response['secondDataSet']);
+                         var labelsX = []
+                         for (var i = 1; i < JSON.parse(response['secondDataSet']).length; i++) {
+                           labelsX.push(i)
+                        }
+                         myChart.data.labels = labelsX;
+                         myChart.update();
+
+                         myChart2.data.datasets[0].data = JSON.parse(response['lostDataEd']);
+                         myChart2.data.datasets[1].data = JSON.parse(response['lostDataPr']);
+                         if (response["plot_model"]) {
+                             plot_model.src = response["plot_model"];
+                         }
+                         var labelsX2 = [];
+                         for (var i = 1; i < JSON.parse(response['lostDataPr']).length; i++) {
+                           labelsX2.push(i)
+                        }
+                         myChart2.data.labels = labelsX2;
+                         myChart2.update();
+
+                         accordion.style.display = "block";
+                         veroitnost.style.display = "block"
+                         startbtn.style.display = "none"
+
+
+                     }
+                     if(response['error'] ) {
+                          $("#submit_all").prop('disabled', false)
+                        $("#spinner-load").addClass('d-none');
+                         $("#result").show();
+                         $("#result").html("<div class='alert alert-danger'>"+ response['error']['username']+"</div>");
+                         $("#result1").hide();
+                     }
+
+
+                },
+
+        error :
+        function (request, status, error) {
+                     console.log(request.responseText);
+                }
+        })
+
+    })
+
+
+
+
+</script>
+<script>
+    function addBlock(id, html) {
+          var authorNameLabel = document.createElement('div');
+          authorNameLabel.className = "tmp";
+          authorNameLabel.innerHTML = (html) ? html : '<div class="form-row"> <div class="nested form-group col-md-4"><lable  for="main-name">Кол-во нейронов для слоя №' + (Number(id) + 1) + '</lable> <input type="number" name="neirons' + (Number(id) + 1) +  '" id="id_neirons' + (Number(id) + 1) +'" min="1" max="2000" class="form-control main-name" /></div>' +
+              '<div class="form-group col-md-3"><a data-toggle="tooltip" data-placement="top" title="функция, вычисляющая выходной сигнал искусственного нейрона"><lable  for="main-name-2">выберите активацию</lable></a><select name="activation' + (Number(id) + 1) + '" class="form-control main-name-2">\n' +
+              '\n' +
+              '                                              <option data-toggle="tooltip" data-placement="top" title="функция, вычисляющая выходной сигнал искусственного нейрона" value="relu" selected >relu</option>\n' +
+              '                                              <option value="tanh">tanh</option>\n' +
+              '                                              <option value="linear">linear</option>\n' +
+              '                                            </select></br></br></div>' +
+              ' <div class="form-group col-md-4"><a data-toggle="tooltip" data-placement="top" title="Принцип выбора начальных значений весов для слоя"><lable for="main-name-2">выберите иницилизацию</lable></a><select name="init' + (Number(id) + 1) + '" class="form-control main-name-2">\n' +
+              '\n' +
+              '                                              <option value="zeros" selected >без иницилизации</option>\n' +
+              '                                              <option value="glorot_normal">glorot_normal</option>\n' +
+              '                                              <option value="uniform">uniform</option> <option value="he_normal">he_normal</option>\n' +
+              '                                            </select></br></br></div>' +
+                  '<div class="form-group col-md-1">\n' +
+              '    <div class="form-check">\n' +
+              '      <label class="form-check-label">\n' +
+              '        <input class="form-check-input" name="smewh' + (Number(id) + 1) + '" type="checkbox"> Смещение\n' +
+              '      </label>\n' +
+              '    </div>\n' +
+              '  </div>\n' +
+              '</div>';
+          return authorNameLabel;
+        }
+// Очищаем старые блоки с классом tmp
+function removeBlocks() {
+  var blocks = document.querySelectorAll('.tmp');
+  blocks.forEach(function(el){
+    el.remove();
+  });
+}
+
+var authorList = document.getElementsByClassName('box1')[0];
+
+
+function runSelect() {
+ removeBlocks();
+ var numberOfAuthors = document.getElementById('id_layers').value;
+ switch (numberOfAuthors) {
+     case '1': authorList.appendChild(addBlock(0));
+
+       break;
+     case '2': for (let i = 0; i < 2; i++) {
+         authorList.appendChild(addBlock(i));
+     }
+
+       break;
+     case '3': for (let i = 0; i < 3; i++) {
+               authorList.appendChild(addBlock(i));
+             }
+       break;
+     case '4': for (let i = 0; i < 4; i++) {
+               authorList.appendChild(addBlock(i));
+             }
+       break;
+     case '5': for (let i = 0; i < 5; i++) {
+               authorList.appendChild(addBlock(i));
+             }
+       break;
+
+   }
+}
+
+$(document).ready(function() {
+    runSelect()
+{#    var accordion = document.getElementById('accordionEx2');#}
+{#var veroitnost = document.getElementById('veroitnost');#}
+{##}
+{#                            accordion.style.display = "block";#}
+{#                         veroitnost.style.display = "block"#}
+})
+</script>
+

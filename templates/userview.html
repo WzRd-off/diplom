@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% load static %}
+{% load bootstrap4 %}
+{% bootstrap_css %}
+{% bootstrap_javascript jquery='full' %}
+<nav class="navbar navbar-expand-lg " style="color: black; background:  #C5DDE8">
+  <a class="navbar-brand" style="color: #444444" href="/">Главная</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav">
+      <a class="nav-item nav-link active"  style="color: #444444; padding-left: 80px; font-size: 16px" href="/admin/">Админ панель</a>
+        <a class="nav-item nav-link active"  style="color: #444444; padding-left: 80px; font-size: 16px" href="/Configuration">Конфигурация</a>
+        <a class="nav-item nav-link active"  style="color: #444444; padding-left: 80px; font-size: 16px" href="{% url 'logout' %}">Выйти</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid">
+   <div class="row align-items-center h-100">
+      <div class="col-sm-6 align-self-center" style="background: linear-gradient(45deg, #EECFBA, #C5DDE8);
+      height: 1000px; box-shadow: inset -4px 0 0 rgba(46,46,46,0.84);">
+            <div class="text-center text-xs-center">
+                <form method="post" enctype="multipart/form-data">
+                  {% csrf_token %}
+                     <div style="padding: 140px 170px 10px 170px">
+                        <p style="border: rgba(0,0,0,0.44); font-size: 18px; border-style: solid; padding: 20px 20px 20px 20px">Выберите неиронную сеть:</p>
+                        <div class="custom-file mb-3"  style="width: 90%" >
+                            <div class="error" style="padding-top: 50px">{{ neironForm.razpoz_img.errors }}</div>
+                          <input type="file" class="custom-file-input" id="neiron_file" name="neiron_file" accept=".keras,.h5">
+                          <label class="custom-file-label" style="font-size: 18px;" for="neiron_file">Выберите файл (.keras)</label>
+                        </div>
+
+                        {% buttons %}
+                            <button type="submit"  style="font-size: 22px;" class="btn btn-outline-dark">Загрузить неиросеть</button>
+                        {% endbuttons %}
+                     </div>
+                </form>
+                <form method="post" enctype="multipart/form-data">
+                  {% csrf_token %}
+                    <div style="padding: 170px 170px 170px 170px">
+                        <p  style="border: rgba(0,0,0,0.44);font-size: 18px;  border-style: solid; padding: 20px 20px 20px 20px" class="mx-auto">Выберите изображение для расспознования:</p>
+                        <div class="custom-file mb-3"  style="width: 90%" >
+                            <div class="error" style="padding-top: 50px">{{ imageForm.razpoz_img.errors }}</div>
+                          <input type="file" class="custom-file-input" id="razpoz_img" name="razpoz_img">
+                          <label class="custom-file-label" style="font-size: 18px;" for="razpoz_img">Выберите фаил</label>
+                        </div>
+
+                        {% buttons %}
+                            <button type="submit" style="font-size: 22px;" class="btn btn-outline-secondary" >Загрузить изображение</button>
+                        {% endbuttons %}
+                    </div>
+                </form>
+            </div>
+      </div>
+     <div class="col-sm-6 align-self-center" style="height: 1000px; background:linear-gradient( 135deg,  #C5DDE8, #EECFBA); box-shadow: inset 4px 0  rgba(46,46,46,0.84);">
+        <div class="text-center text-xs-center">
+                {% if files.neiron_file == 'failed' %}
+                    <h2 style="color: rgb(255,93,47); padding: 20px 20px 0 20px" class="danger error">Вы загрузили не правильныи фаил</h2>
+                {% endif %}
+                <div style="border-style: dashed; border-color: black; padding: 100px 100px 100px 100px; margin: 30px 100px 20px 100px">
+                    {% if images != None %}
+                        <img style="max-width: 400px; max-height: 400px"  src="media/{{ images.razpoz_img }}" />
+                    {% else %}
+                        <h2>Нет изображения</h2>
+                    {% endif %}
+                </div>
+{#                {{ images }}#}
+                {% if images != None %}
+                    <a href="Start" class="btn btn-primary" style="width: 600px; height: 50px; margin-left: 140px;
+                    margin-bottom: 60px; margin-right: 150px; font-size: 26px; color: #ffffff; text-decoration: none">Начать</a>
+                {% else %}
+                    <h3>Добавьте фото и неиронную сеть, для начала работы</h3>
+                {% endif %}
+                {% if images.objectimg and files.neiron_file != 'failed' %}
+                    <h4>Тип вещи:</h4><p>Это <b>{{ images.objectimg }}</b></p>
+                    <h4>Вероятность:</h4><p> <b>{{ images.objectveroit }} %</b></p>
+                {% endif %}
+
+
+        </div>
+      </div>
+   </div>
+</div>
+
+
+
+</body>
+</html>
+
+<script>
+// Add the following code if you want the name of the file appear on select
+$(".custom-file-input").on("change", function() {
+  var fileName = $(this).val().split("\\").pop();
+  $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+});
+</script>
