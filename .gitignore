@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+
+# ML / generated artifacts (не изображения)
+model_new.keras
+model_new.h5
+
+# Secrets & local config
+.env
+.env.*
+client_secrets.json
+settings_local.py
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# uv / pip
+.uv/
+pip-log.txt
+
+# PyDrive / OAuth tokens
+credentials.json
+token.json
+*.pickle
+
+# Временные файлы smoke-теста
+_smoke_sample.png
+
+# Не игнорируем фото: *.jpg, *.png, *.jpeg, *.gif, *.webp, media/images/
