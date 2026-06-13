@@ -17,15 +17,15 @@ class NeironForm(forms.ModelForm):
 
 class GiperParametrs(forms.Form):
     layers = forms.IntegerField(min_value=1,max_value=5,
-                               label="Кол-во слоёв",
+                               label="Кількість шарів",
                                required=True)
     # neirons = forms.IntegerField(min_value=400,max_value=2000,
     #                                label="Кол-во нейронов",
     #                                required=True)
     epochs = forms.IntegerField(min_value=1,max_value=1000,
-                                   label="Кол-во эпох",
+                                   label="Кількість епох",
                                    required=True)
     mini_choise = forms.IntegerField(min_value=1,max_value=1000,
-                                   label="Размер мини-выборки",
+                                   label="Розмір міні-вибірки",
                                    required=True)
 

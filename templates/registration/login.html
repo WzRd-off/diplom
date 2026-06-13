@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Вход</title>
+    <title>Вхід</title>
 </head>
 <body>
 {% load bootstrap4 %}
 {% bootstrap_css %}
 {% bootstrap_javascript jquery='full' %}
 <nav class="navbar navbar-expand-lg" style="color: black; background: #C5DDE8">
-  <span class="navbar-brand" style="color: #444444">Распознавание Fashion-MNIST</span>
+  <span class="navbar-brand" style="color: #444444">Розпізнавання Fashion-MNIST</span>
 </nav>
 <div class="container" style="max-width: 480px; margin-top: 80px;">
-    <h2 class="mb-4">Вход</h2>
+    <h2 class="mb-4">Вхід</h2>
     {% if form.errors %}
-        <div class="alert alert-danger">Неверное имя пользователя или пароль.</div>
+        <div class="alert alert-danger">Невірне ім'я користувача або пароль.</div>
     {% endif %}
     <form method="post" action="{% url 'login' %}">
         {% csrf_token %}
         <div class="form-group">
-            <label for="id_username">Имя пользователя</label>
+            <label for="id_username">Ім'я користувача</label>
             <input type="text" name="username" autofocus required class="form-control" id="id_username">
         </div>
         <div class="form-group">
@@ -27,10 +27,10 @@
             <input type="password" name="password" required class="form-control" id="id_password">
         </div>
         <input type="hidden" name="next" value="{{ next }}">
-        <button type="submit" class="btn btn-primary btn-block mt-3">Войти</button>
+        <button type="submit" class="btn btn-primary btn-block mt-3">Увійти</button>
     </form>
     <p class="text-muted mt-3">
-        Нет аккаунта? Создайте пользователя:
+        Немає облікового запису? Створіть користувача:
         <code>uv run python manage.py createsuperuser</code>
     </p>
 </div>
